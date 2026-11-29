@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b39">
+  <title>Tangga Pintar — KPK & FPB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f6f4ea;--ink:#163c30;--green:#174b39;--mint:#e2eddc;--orange:#ea713f;--line:#d7dccd;--muted:#607369}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+    button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+    button,input,a{-webkit-tap-highlight-color:transparent}
+    :focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    header{max-width:1320px;margin:auto;padding:25px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;letter-spacing:-1px}
+    .brand-icon{background:var(--green);color:var(--paper);width:37px;height:37px;border-radius:11px;display:grid;place-items:center;font-size:24px}
+    .edition{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+    main{max-width:1320px;margin:auto;padding:38px 36px 30px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+    .eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin:0 0 12px}
+    h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+    h1{font-size:clamp(35px,4.5vw,62px);line-height:1.03;letter-spacing:-3px;margin:0;font-weight:600}
+    h1 span{color:var(--orange)}
+    .intro-copy{max-width:310px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.85fr);gap:35px;align-items:start}
+    .board-wrap{background:var(--green);padding:22px;border-radius:5px;position:relative;overflow:hidden}
+    .board-head{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:18px;font-size:12px;gap:12px}
+    .board-head strong{font-family:'Space Grotesk',sans-serif;font-size:17px}
+    .position{border:1px solid #ffffff40;border-radius:30px;padding:6px 11px;font-size:11px}
+    .board{position:relative;display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:1;border:4px solid #f7f3e6;border-radius:3px;background:var(--paper)}
+    .cell{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px;font-size:clamp(8px,1vw,12px);font-weight:600;color:#60745f;border:1px solid #ffffff70;background:#edf0dd}
+    .cell.alt{background:#d9e5ce}
+    .cell.start,.cell.finish{background:#f2be85;color:var(--ink)}
+    .cell.finish::after{content:'★';position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#a45223}
+    .paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+    .pawn{position:absolute;width:7%;height:7%;border:3px solid #fff;background:var(--orange);border-radius:50%;box-shadow:0 3px 9px #173b3050;transform:translate(-50%,-50%);transition:left .7s ease,top .7s ease;z-index:3;display:grid;place-items:center;color:white;font-size:18px}
+    .legend{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:17px;color:#e1ebdc;font-size:11px}
+    .legend span{display:inline-flex;align-items:center;gap:7px}
+    .legend i{width:15px;height:4px;border-radius:4px;background:#f2ad55}
+    .legend .snake{background:#738e99}
+    .under-board{padding:17px 0;display:flex;gap:15px;color:var(--muted);font-size:12px;line-height:1.6}
+    .under-board strong{color:var(--ink);white-space:nowrap}
+    .panel{padding:9px 0}
+    .panel-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}
+    .lock-icon{width:48px;height:48px;background:#e6eadb;border-radius:50%;display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+    h2{font-size:31px;font-weight:600;line-height:1.15;letter-spacing:-1px;margin:0 0 13px}
+    .description{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 24px}
+    label.field{display:block;font-size:12px;font-weight:700;margin:19px 0 8px}
+    input{width:100%;padding:15px 16px;background:#fffdf7;border:1px solid #cdd5c6;border-radius:5px;color:var(--ink);transition:border .2s}
+    input:focus{border-color:var(--green)}
+    input::placeholder{color:#8a968c}
+    .btn{width:100%;padding:16px 20px;border:0;background:var(--green);color:white;border-radius:5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;transition:transform .2s,background .2s;margin-top:22px}
+    .btn:hover:not(:disabled){background:#246349;transform:translateY(-2px)}
+    .btn:active:not(:disabled){transform:translateY(1px)}
+    .rules{display:flex;gap:13px;padding:18px 0;margin-top:16px;border-bottom:1px solid var(--line)}
+    .rule-number{font-family:'Space Grotesk',sans-serif;color:var(--orange);font-weight:700;font-size:22px}
+    .rules p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+    .rules strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+    .notice{font-size:11px;line-height:1.7;color:var(--muted);margin-top:17px}
+    .notice strong{color:var(--ink)}
+    .identity{display:flex;gap:10px;align-items:center;margin-bottom:23px}
+    .avatar{height:40px;width:40px;flex-shrink:0;background:var(--mint);border-radius:50%;display:grid;place-items:center;font-weight:700}
+    .identity strong{font-size:14px;display:block}
+    .identity small{color:var(--muted);font-size:12px}
+    .progress{height:5px;background:#dfe4d7;margin:16px 0 25px;border-radius:5px;overflow:hidden}
+    .progress span{display:block;height:100%;background:var(--orange);transition:width .4s}
+    .question-meta{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:1.5px;font-weight:700;margin-bottom:12px}
+    .question{font-size:25px;line-height:1.35;letter-spacing:-.8px;margin-bottom:23px}
+    .options{display:grid;gap:10px}
+    .option{text-align:left;display:flex;align-items:center;gap:14px;border:1px solid #cfd7c8;border-radius:5px;background:#fffdf7;padding:13px;font-weight:600;color:var(--ink);transition:background .2s,border .2s,transform .2s}
+    .option:hover:not(:disabled){transform:translateX(3px);border-color:var(--green)}
+    .option .letter{width:29px;height:29px;border:1px solid #d6dece;border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:500}
+    .option.selected{border-color:var(--green);background:#e5eddd}
+    .option.selected .letter{background:var(--green);color:white;border-color:var(--green)}
+    .option:disabled{opacity:1;cursor:default}
+    .feedback{padding:15px;background:#e6ecde;border-left:3px solid var(--green);font-size:13px;line-height:1.7;margin-top:18px}
+    .feedback.wrong{background:#f7e7d9;border-color:var(--orange)}
+    .dice-row{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:12px;color:var(--muted)}
+    .dice{width:43px;height:43px;background:#fffdf7;border:1px solid var(--line);border-radius:9px;color:var(--green);display:grid;place-items:center;font-size:31px;flex-shrink:0}
+    .score{font-family:'Space Grotesk',sans-serif;font-size:100px;letter-spacing:-8px;line-height:1;color:var(--green);margin:22px 0}
+    .score small{font-size:24px;letter-spacing:-1px;color:var(--muted)}
+    .summary{display:flex;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;font-size:13px;margin-top:25px}
+    .review{margin-top:24px}
+    details{border-bottom:1px solid var(--line);font-size:12px;padding:12px 0}
+    summary{cursor:pointer;font-weight:600;line-height:1.6}
+    details p{color:var(--muted);line-height:1.7}
+    .error{color:#a33c20;font-size:12px;line-height:1.6;margin-top:12px}
+    [hidden]{display:none!important}
+    footer{max-width:1320px;margin:auto;padding:20px 36px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px}
+    .reveal{animation:reveal .7s both}.delay{animation-delay:.15s}
+    @keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    @media(min-width:1400px){main{padding-top:48px}.layout{gap:60px}}
+    @media(max-width:850px){header{padding:20px}.edition{font-size:9px;letter-spacing:1px}main{padding:28px 20px}.layout{grid-template-columns:1fr 1fr;gap:24px}.board-wrap{padding:13px}.intro-copy{max-width:240px}.question{font-size:21px}.legend{font-size:9px}.board-head strong{font-size:14px}}
+    @media(max-width:650px){.intro{display:block}.intro-copy{max-width:100%;margin-top:18px}.layout{grid-template-columns:1fr}.board-area{order:2}.panel{order:1}.board-wrap{padding:18px}.cell{font-size:10px}.brand{font-size:18px}.edition{letter-spacing:.5px}.intro h1{letter-spacing:-2px}.panel-label{margin-bottom:20px}.board-area{max-width:520px;width:100%;margin:auto}footer{padding:20px;flex-direction:column}.intro{margin-bottom:27px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    @media print{header,.board-area,.btn,footer,.notice{display:none}.layout{display:block}body{background:white}details p{display:block}.panel{width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span> tangga pintar.</div>
+  <div class="edition"><span class="dot"></span> Petualangan matematika</div>
+</header>
+<main>
+  <section class="intro reveal">
+    <div><p class="eyebrow">Belajar • Bermain • Bertumbuh</p><h1>Naik tangga.<br>Taklukkan <span>angka.</span></h1></div>
+    <p class="intro-copy">Petualangan ular tangga dengan 10 soal KPK & FPB. Siapkan pikiranmu, satu jawaban membuka langkah baru!</p>
+  </section>
+  <div class="layout reveal delay">
+    <section class="board-area" aria-label="Papan permainan ular tangga">
+      <div class="board-wrap">
+        <div class="board-head"><strong>Papan petualangan</strong><span class="position" id="positionLabel">Posisi awal · 1</span></div>
+        <div class="board" id="board">
+          <svg class="paths" id="paths" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <div class="pawn" id="pawn" aria-label="Bidak siswa">●</div>
+        </div>
+        <div class="legend"><span><i></i> Tangga: naik</span><span><i class="snake"></i> Ular: turun</span><span>★ Petak 100</span></div>
+      </div>
+      <div class="under-board"><strong>Cara melangkah ↗</strong><span>Jawaban benar mendapat lemparan dadu otomatis. Jawaban salah tetap di tempat. Selesaikan 10 soal untuk melihat nilai.</span></div>
+    </section>
+    <section class="panel" aria-label="Soal dan identitas siswa">
+      <div class="panel-label"><span id="panelTitle">01 / Buka petualangan</span><span id="panelStatus">Terkunci</span></div>
+      <div id="unlock">
+        <div class="lock-icon" aria-hidden="true">♙</div>
+        <h2>Kenalan dulu,<br>baru melangkah.</h2>
+        <p class="description">Tulis nama lengkap dan kelas untuk membuka permainan. Setiap siswa mendapat satu kesempatan.</p>
+        <form id="unlockForm">
+          <label class="field" for="studentName">Nama lengkap</label>
+          <input id="studentName" name="name" placeholder="Contoh: Nadia Putri" required minlength="2" maxlength="70" autocomplete="name">
+          <label class="field" for="studentClass">Kelas</label>
+          <input id="studentClass" name="class" placeholder="Contoh: 5A" required maxlength="30" autocomplete="off">
+          <button class="btn" type="submit"><span>Buka kunci & mulai</span><span aria-hidden="true">↗</span></button>
+          <p class="error" id="unlockError" role="alert" hidden></p>
+        </form>
+        <div class="rules"><span class="rule-number">10</span><p><strong>Soal, satu kesempatan.</strong>Jawaban yang sudah dikirim tidak bisa diubah. Nilai baru terbuka setelah semua soal selesai.</p></div>
+        <p class="notice"><strong>Catatan penyimpanan:</strong> satu kesempatan berlaku untuk nama dan kelas yang sama di browser ini. Muat ulang halaman untuk melanjutkan soal yang belum selesai. Pembatasan lintas perangkat membutuhkan server; menghapus data browser dapat menghapus riwayat.</p>
+      </div>
+      <div id="play" hidden>
+        <div class="identity"><div class="avatar" id="avatar"></div><div><strong id="identityName"></strong><small id="identityClass"></small></div></div>
+        <div class="progress" role="progressbar" aria-label="Soal selesai" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
+        <div id="questionArea">
+          <div class="question-meta" id="questionMeta"></div>
+          <h2 class="question" id="questionText" tabindex="-1"></h2>
+          <div class="options" id="options" role="group" aria-label="Pilihan jawaban"></div>
+          <div class="feedback" id="feedback" role="status" hidden></div>
+          <div class="dice-row" id="diceRow" hidden><div class="dice" id="dice" aria-hidden="true"></div><span id="moveText"></span></div>
+          <button class="btn" id="answerButton" disabled><span>Kunci jawaban</span><span aria-hidden="true">→</span></button>
+          <p class="notice">Pilih satu jawaban, lalu kunci. Nilai masih dirahasiakan sampai soal ke-10 selesai.</p>
+        </div>
+        <div id="result" hidden aria-live="polite">
+          <p class="eyebrow">Petualangan selesai</p>
+          <h2>Sepuluh soal.<br>Satu langkah lebih pintar.</h2>
+          <div class="score"><span id="scoreValue"></span><small> / 100</small></div>
+          <p class="description" id="resultMessage"></p>
+          <div class="summary"><span id="correctCount"></span><strong id="finalPosition"></strong></div>
+          <p class="notice">Kesempatanmu sudah digunakan. Permainan ini tidak dapat diulang dengan nama dan kelas yang sama di browser ini.</p>
+          <button class="btn" id="printButton"><span>Cetak hasil belajar</span><span aria-hidden="true">↗</span></button>
+          <div class="review"><p class="eyebrow">Lihat kembali pembahasan</p><div id="reviewList"></div></div>
+        </div>
+        <p class="error" id="saveError" role="alert" hidden></p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><span>Tangga Pintar — ruang kecil untuk rasa ingin tahu yang besar.</span><span>KPK & FPB · 10 soal · Nilai maksimal 100</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const questions=[
+  {type:'KPK',text:'Berapakah KPK dari 4 dan 6?',options:[8,12,18,24],answer:12,explain:'Kelipatan 4: 4, 8, 12, … dan kelipatan 6: 6, 12, … Jadi KPK-nya adalah 12.'},
+  {type:'FPB',text:'Berapakah FPB dari 12 dan 18?',options:[3,6,9,12],answer:6,explain:'Faktor persekutuan 12 dan 18 adalah 1, 2, 3, dan 6. Yang terbesar adalah 6.'},
+  {type:'KPK',text:'Berapakah KPK dari 8 dan 12?',options:[16,20,24,48],answer:24,explain:'8 = 2³ dan 12 = 2² × 3. KPK memakai pangkat terbesar: 2³ × 3 = 24.'},
+  {type:'FPB',text:'Berapakah FPB dari 24 dan 36?',options:[6,8,12,18],answer:12,explain:'24 = 2³ × 3 dan 36 = 2² × 3². FPB = 2² × 3 = 12.'},
+  {type:'Cerita · KPK',text:'Lampu A menyala setiap 6 detik dan lampu B setiap 8 detik. Jika sekarang menyala bersama, berapa detik lagi keduanya menyala bersama?',options:[12,14,24,48],answer:24,explain:'Cari KPK dari 6 dan 8. KPK = 2³ × 3 = 24, jadi kedua lampu menyala bersama lagi setelah 24 detik.'},
+  {type:'Cerita · FPB',text:'Ada 20 pensil dan 30 penghapus. Keduanya dibagi ke sebanyak mungkin paket dengan isi sama, tanpa sisa. Berapa paket yang dapat dibuat?',options:[5,10,15,20],answer:10,explain:'Jumlah paket terbanyak adalah FPB dari 20 dan 30, yaitu 10. Setiap paket berisi 2 pensil dan 3 penghapus.'},
+  {type:'KPK',text:'Berapakah KPK dari 5, 6, dan 10?',options:[15,20,30,60],answer:30,explain:'5 = 5, 6 = 2 × 3, dan 10 = 2 × 5. KPK = 2 × 3 × 5 = 30.'},
+  {type:'FPB',text:'Berapakah FPB dari 18, 24, dan 30?',options:[3,6,9,12],answer:6,explain:'Faktor yang membagi ketiga bilangan adalah 1, 2, 3, dan 6. Yang terbesar adalah 6.'},
+  {type:'Cerita · KPK',text:'Rani berlatih setiap 4 hari dan Bima setiap 10 hari. Mereka berlatih bersama hari ini. Berapa hari lagi mereka berlatih bersama?',options:[10,14,20,40],answer:20,explain:'Waktu bertemu lagi adalah KPK dari 4 dan 10, yaitu 20 hari.'},
+  {type:'Cerita · FPB',text:'Tali sepanjang 48 cm dan 60 cm dipotong menjadi bagian sama panjang tanpa sisa. Berapa panjang terbesar setiap potongan?',options:[6,10,12,24],answer:12,explain:'Panjang potongan terbesar adalah FPB dari 48 dan 60. FPB = 12, jadi setiap potongan sepanjang 12 cm.'}
+];
+const jumps={3:22,8:30,20:41,28:55,50:72,63:84,71:92,27:9,43:18,59:37,77:54,95:75};
+let state=null,key=null,selected=null;
+function coord(n){const row=Math.floor((n-1)/10), col=row%2?9-(n-1)%10:(n-1)%10;return{x:col*10+5,y:95-row*10};}
+for(let r=9;r>=0;r--)for(let c=0;c<10;c++){
+  const n=r*10+(r%2?10-c:c+1),cell=document.createElement('div');
+  cell.className='cell'+((r+c)%2?' alt':'')+(n===1?' start':'')+(n===100?' finish':'');
+  cell.textContent=n;cell.setAttribute('aria-hidden','true');$('board').insertBefore(cell,$('paths'));
+}
+const ns='http://www.w3.org/2000/svg';
+function path(d,stroke,width){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('stroke',stroke);p.setAttribute('stroke-width',width);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');$('paths').appendChild(p);}
+Object.entries(jumps).forEach(([from,to])=>{
+  const a=coord(Number(from)),b=coord(to);
+  if(to>Number(from)){
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ox=-dy/len*1.15,oy=dx/len*1.15;
+    [-1,1].forEach(s=>path(`M${a.x+s*ox} ${a.y+s*oy} L${b.x+s*ox} ${b.y+s*oy}`,'#bc7737',.65));
+    const steps=Math.floor(len/3);
+    for(let i=1;i<steps;i++){const t=i/steps,x=a.x+dx*t,y=a.y+dy*t;path(`M${x-ox} ${y-oy} L${x+ox} ${y+oy}`,'#bc7737',.65);}
+  }else{
+    const d=`M${a.x} ${a.y} C${a.x+12} ${a.y+9},${b.x-12} ${b.y-9},${b.x} ${b.y}`;
+    path(d,'#f5f3e9',2.8);path(d,'#6d8993',1.9);
+    const head=document.createElementNS(ns,'ellipse');head.setAttribute('cx',a.x);head.setAttribute('cy',a.y);head.setAttribute('rx',1.8);head.setAttribute('ry',1.35);head.setAttribute('fill','#6d8993');$('paths').appendChild(head);
+  }
+});
+function updatePawn(){const n=state?state.position:1,p=coord(n);$('pawn').style.left=p.x+'%';$('pawn').style.top=p.y+'%';$('pawn').setAttribute('aria-label','Bidak di petak '+n);$('positionLabel').textContent='Posisi bidak · '+n;}
+updatePawn();
+function save(next){
+  try{localStorage.setItem(key,JSON.stringify(next));$('saveError').hidden=true;return true;}
+  catch(e){$('saveError').textContent='Data belum dapat disimpan. Pastikan penyimpanan browser aktif dan tersedia, lalu coba lagi. Jawaban belum dikunci.';$('saveError').hidden=false;return false;}
+}
+function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$('unlockForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('studentName').value.trim().replace(/\s+/g,' '),className=$('studentClass').value.trim().replace(/\s+/g,' ');
+  if(name.length<2||!className){$('unlockError').textContent='Isi nama lengkap dan kelas dengan benar.';$('unlockError').hidden=false;return;}
+  key='tangga-pintar-v1:'+JSON.stringify([name.toLocaleLowerCase('id'),className.toLocaleLowerCase('id')]);
+  try{
+    const stored=localStorage.getItem(key);
+    if(stored){
+      state=JSON.parse(stored);
+      if(!Array.isArray(state.answers)||!Array.isArray(state.choices)||state.answers.length>10)throw new Error('invalid');
+    }else{
+      const initial={name,className,position:1,answers:[],choices:questions.map(q=>shuffle(q.options)),started:new Date().toISOString(),finished:null};
+      localStorage.setItem(key,JSON.stringify(initial));state=initial;
+    }
+    $('unlock').hidden=true;$('play').hidden=false;
+    $('identityName').textContent=state.name;$('identityClass').textContent='Kelas '+state.className;
+    $('avatar').textContent=state.name.charAt(0).toUpperCase();updatePawn();
+    if(state.answers.length===10)showResult();else renderQuestion();
+  }catch(err){$('unlockError').textContent='Data permainan tidak dapat dibuka atau disimpan. Gunakan browser dengan penyimpanan lokal aktif. Riwayat yang tidak valid tidak akan ditimpa.';$('unlockError').hidden=false;}
+});
+function setProgress(n){$('progress').setAttribute('aria-valuenow',n);$('progressFill').style.width=(n*10)+'%';}
+function renderQuestion(){
+  selected=null;const index=state.answers.length,q=questions[index];
+  $('panelTitle').textContent='02 / Petualangan berlangsung';$('panelStatus').textContent=(index+1)+' / 10 soal';
+  setProgress(index);$('questionMeta').textContent='Soal '+(index+1)+' · '+q.type;
+  $('questionText').textContent=q.text;$('options').replaceChildren();
+  state.choices[index].forEach((value,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='option';b.setAttribute('aria-pressed','false');
+    const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCD'[i];letter.setAttribute('aria-hidden','true');
+    const text=document.createElement('span');text.textContent=value;b.append(letter,text);
+    b.addEventListener('click',()=>{
+      selected=value;document.querySelectorAll('.option').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});
+      b.classList.add('selected');b.setAttribute('aria-pressed','true');$('answerButton').disabled=false;
+    });$('options').appendChild(b);
+  });
+  $('feedback').hidden=true;$('diceRow').hidden=true;
+  $('answerButton').innerHTML='<span>Kunci jawaban</span><span aria-hidden="true">→</span>';$('answerButton').disabled=true;
+  $('answerButton').onclick=submitAnswer;
+}
+function submitAnswer(){
+  if(selected===null||state.answers.length>=10)return;
+  const index=state.answers.length,q=questions[index],correct=selected===q.answer;
+  const roll=correct?Math.floor(Math.random()*6)+1:0;
+  let landed=state.position+roll;if(landed>100)landed=200-landed;
+  const destination=correct?(jumps[landed]||landed):state.position;
+  const next={...state,position:destination,answers:[...state.answers,{value:selected,correct,roll,from:state.position,landed,to:destination}]};
+  if(next.answers.length===10)next.finished=new Date().toISOString();
+  if(!save(next))return;
+  state=next;document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+  setProgress(state.answers.length);updatePawn();
+  $('feedback').hidden=false;$('feedback').className='feedback'+(correct?'':' wrong');
+  $('feedback').textContent=(correct?'Tepat! ':'Belum tepat. ')+q.explain;
+  $('diceRow').hidden=false;$('dice').textContent=roll?['','⚀','⚁','⚂','⚃','⚄','⚅'][roll]:'—';
+  let move=correct?'Dadu '+roll+' · menuju petak '+landed+'.':'Bidak tetap di petak '+state.position+'.';
+  if(correct&&destination!==landed)move+=' '+(destination>landed?'Naik tangga':'Terkena ular')+' ke petak '+destination+'.';
+  $('moveText').textContent=move;
+  $('answerButton').innerHTML='<span>'+(state.answers.length===10?'Buka nilai akhir':'Lanjut ke soal berikutnya')+'</span><span aria-hidden="true">→</span>';
+  $('answerButton').disabled=false;
+  $('answerButton').onclick=()=>{if(state.answers.length===10)showResult();else{renderQuestion();$('questionText').focus();}};
+}
+function showResult(){
+  $('questionArea').hidden=true;$('result').hidden=false;$('panelTitle').textContent='03 / Hasil belajar';$('panelStatus').textContent='Selesai';setProgress(10);
+  const total=state.answers.filter(a=>a.correct).length;
+  $('scoreValue').textContent=total*10;$('correctCount').textContent=total+' dari 10 jawaban benar';$('finalPosition').textContent='Petak akhir: '+state.position;
+  $('resultMessage').textContent=total>=8?'Hebat! Pemahaman KPK dan FPB-mu sudah kuat. Terus pertahankan rasa ingin tahumu.':total>=5?'Usaha yang bagus! Baca kembali pembahasannya agar KPK dan FPB makin mudah dipahami.':'Terima kasih sudah menyelesaikan semua soal. Yuk, pelajari pembahasannya bersama guru dan terus berlatih.';
+  $('reviewList').replaceChildren();
+  questions.forEach((q,i)=>{
+    const detail=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');
+    summary.textContent=(state.answers[i].correct?'✓ ':'○ ')+(i+1)+'. '+q.text;
+    p.textContent='Jawabanmu: '+state.answers[i].value+'. Jawaban benar: '+q.answer+'. '+q.explain;
+    detail.append(summary,p);$('reviewList').appendChild(detail);
+  });
+}
+$('printButton').addEventListener('click',()=>window.print());
+window.addEventListener('storage',e=>{
+  if(key&&e.key===key&&e.newValue){try{const latest=JSON.parse(e.newValue);if(latest.answers.length>state.answers.length){state=latest;updatePawn();if(state.answers.length===10)showResult();else renderQuestion();}}catch(_){}}
+});
+</script>
+</body>
+</html>
